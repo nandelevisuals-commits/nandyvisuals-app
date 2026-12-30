@@ -740,11 +740,11 @@ ${keysNeeded.map(k => `###${k}###\n<prompt text here>`).join('\n')}
 Each prompt starts on the line after its ###key### marker. Do not use ###  anywhere inside the prompt text itself.`;
 
     try {
-      const response = await fetch('https://api.anthropic.com/v1/messages', {
+      const response = await fetch('https://visionaries-rouge.vercel.app/api/proxy', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: 'claude-sonnet-4-20250514',
+          model: 'claude-sonnet-5-5',
           max_tokens: 2000,
           system: systemPrompt,
           messages: [{ role: 'user', content: `Generate prompts for this idea: ${idea}` }]
@@ -752,6 +752,7 @@ Each prompt starts on the line after its ###key### marker. Do not use ###  anywh
       });
 
       const data = await response.json();
+      if (data.error) throw new Error(data.error.message);
       const raw = data.content?.map(b => b.text || '').join('') || '';
 
       // Parse delimiter format: ###key### on its own line, content follows until next ###key###
@@ -791,11 +792,11 @@ Each prompt starts on the line after its ###key### marker. Do not use ###  anywh
     const topStyles = Object.entries(sliderVals).sort((a,b) => b[1]-a[1]).slice(0,3).map(([k,v]) => `${k}=${v}`).join(', ');
 
     try {
-      const response = await fetch('https://api.anthropic.com/v1/messages', {
+      const response = await fetch('https://visionaries-rouge.vercel.app/api/proxy', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: 'claude-sonnet-4-20250514',
+          model: 'claude-sonnet-5-5',
           max_tokens: 600,
           messages: [{
             role: 'user',
